@@ -1,0 +1,355 @@
+{
+  "train_end_day": 135,
+  "budget": 0.02,
+  "baseline_v1": {
+    "pr_auc": 0.5871,
+    "roc_auc": 0.9111,
+    "f1_precision": 0.6432,
+    "f1_recall": 0.5123,
+    "f1_alert_rate": 0.0277,
+    "f1": 0.5703,
+    "budget_precision": 0.7444,
+    "budget_recall": 0.4469,
+    "budget_alert_rate": 0.0209,
+    "budget_dollar_recall": 0.3729,
+    "n_features": 467,
+    "trees": 2952,
+    "fit_seconds": 409
+  },
+  "steps": {
+    "1. Recent training data": {
+      "pr_auc": 0.6185,
+      "roc_auc": 0.923,
+      "f1_precision": 0.6881,
+      "f1_recall": 0.5341,
+      "f1_alert_rate": 0.027,
+      "f1": 0.6014,
+      "budget_precision": 0.7793,
+      "budget_recall": 0.4737,
+      "budget_alert_rate": 0.0211,
+      "budget_dollar_recall": 0.3747,
+      "n_features": 467,
+      "trees": 2153,
+      "fit_seconds": 326
+    },
+    "2. + Customer aggregates": {
+      "pr_auc": 0.6132,
+      "roc_auc": 0.9207,
+      "f1_precision": 0.6289,
+      "f1_recall": 0.5559,
+      "f1_alert_rate": 0.0307,
+      "f1": 0.5901,
+      "budget_precision": 0.7738,
+      "budget_recall": 0.4675,
+      "budget_alert_rate": 0.021,
+      "budget_dollar_recall": 0.365,
+      "n_features": 504,
+      "trees": 2222,
+      "fit_seconds": 362
+    },
+    "3. + Amount-weighted training": {
+      "pr_auc": 0.609,
+      "roc_auc": 0.92,
+      "f1_precision": 0.6693,
+      "f1_recall": 0.5322,
+      "f1_alert_rate": 0.0276,
+      "f1": 0.5929,
+      "budget_precision": 0.7697,
+      "budget_recall": 0.4659,
+      "budget_alert_rate": 0.021,
+      "budget_dollar_recall": 0.3722,
+      "n_features": 504,
+      "trees": 2722,
+      "fit_seconds": 435
+    }
+  },
+  "reason_codes_v2": {
+    "C1": 929,
+    "C13": 850,
+    "C14": 557,
+    "V258": 379,
+    "card6": 259,
+    "C11": 236,
+    "D1_start": 229,
+    "V45": 216,
+    "C8": 164,
+    "V149": 143,
+    "V187": 139,
+    "R_emaildomain": 132
+  },
+  "top_gain_features_v2": {
+    "V246": 0.032,
+    "V258": 0.028,
+    "D1_start": 0.0235,
+    "card2": 0.0207,
+    "addr1_count_30d": 0.0199,
+    "email_count_30d": 0.0198,
+    "C13": 0.0198,
+    "C1": 0.0197,
+    "card1": 0.0196,
+    "V257": 0.0187,
+    "DeviceInfo": 0.0176,
+    "C14": 0.0175,
+    "TransactionAmt": 0.0165,
+    "D15_start": 0.0164,
+    "card1_uids_30d": 0.0161
+  },
+  "engineered_feature_ranks_v2": {
+    "uid_amt_sum_1h": 43,
+    "uid_amt_sum_24h": 46,
+    "uid_amt_sum_7d": 31,
+    "uid_amt_mean_prior": 40,
+    "fp_cards_30d": 39,
+    "card1_uids_30d": 15,
+    "uid_D15_mean_prior": 49,
+    "uid_dist1_mean_prior": 33,
+    "C13_minus_uid_mean": 44,
+    "card1_count_30d": 20,
+    "addr1_count_30d": 5,
+    "email_count_30d": 6
+  },
+  "tiers": {
+    "2. + Customer aggregates": {
+      "assumptions": {
+        "review_cost": 10.0,
+        "false_decline_cost": 25.0,
+        "block_precision_target": 0.9,
+        "reviewers_catch_all_reviewed_fraud": true
+      },
+      "tiers": {
+        "block": {
+          "share": 0.013,
+          "precision": 0.8756,
+          "fraud_dollars": 118480.0
+        },
+        "review": {
+          "share": 0.0614,
+          "precision": 0.1821,
+          "fraud_dollars": 263701.0
+        },
+        "approve": {
+          "share": 0.9256,
+          "fraud_dollars": 105281.0
+        }
+      },
+      "cost": {
+        "no_model": {
+          "fraud_dollars_lost": 487462.0,
+          "reviews": 0,
+          "false_declines": 0,
+          "total_cost": 487462.0
+        },
+        "review_top_2pct": {
+          "fraud_dollars_lost": 309541.0,
+          "reviews": 1941,
+          "false_declines": 0,
+          "total_cost": 328951.0
+        },
+        "cost_based_tiers": {
+          "fraud_dollars_lost": 105281.0,
+          "reviews": 5674,
+          "false_declines": 149,
+          "total_cost": 165746.0
+        }
+      }
+    },
+    "3. + Amount-weighted training": {
+      "assumptions": {
+        "review_cost": 10.0,
+        "false_decline_cost": 25.0,
+        "block_precision_target": 0.9,
+        "reviewers_catch_all_reviewed_fraud": true
+      },
+      "tiers": {
+        "block": {
+          "share": 0.0139,
+          "precision": 0.8685,
+          "fraud_dollars": 131391.0
+        },
+        "review": {
+          "share": 0.0629,
+          "precision": 0.1603,
+          "fraud_dollars": 250249.0
+        },
+        "approve": {
+          "share": 0.9232,
+          "fraud_dollars": 105822.0
+        }
+      },
+      "cost": {
+        "no_model": {
+          "fraud_dollars_lost": 487462.0,
+          "reviews": 0,
+          "false_declines": 0,
+          "total_cost": 487462.0
+        },
+        "review_top_2pct": {
+          "fraud_dollars_lost": 306046.0,
+          "reviews": 1945,
+          "false_declines": 0,
+          "total_cost": 325496.0
+        },
+        "cost_based_tiers": {
+          "fraud_dollars_lost": 105822.0,
+          "reviews": 5814,
+          "false_declines": 169,
+          "total_cost": 168187.0
+        }
+      }
+    }
+  },
+  "split_stream": {
+    "all_fraud": {
+      "anomaly share 0.00%": {
+        "alert_rate": 0.021,
+        "precision": 0.7738,
+        "recall": 0.4675,
+        "dollar_recall": 0.365
+      },
+      "anomaly share 0.25%": {
+        "alert_rate": 0.0212,
+        "precision": 0.7159,
+        "recall": 0.4376,
+        "dollar_recall": 0.3432
+      },
+      "anomaly share 0.50%": {
+        "alert_rate": 0.0209,
+        "precision": 0.6501,
+        "recall": 0.3909,
+        "dollar_recall": 0.3001
+      },
+      "anomaly only (daily top 2%)": {
+        "alert_rate": 0.02,
+        "precision": 0.1162,
+        "recall": 0.0669,
+        "dollar_recall": 0.0438
+      }
+    },
+    "hidden_fraud": {
+      "C": {
+        "hidden_fraud_in_test": 1320,
+        "anomaly share 0.00%": {
+          "alert_rate": 0.0205,
+          "precision": 0.471,
+          "recall": 0.2782,
+          "dollar_recall": 0.4303,
+          "hidden_recall": 0.0
+        },
+        "anomaly share 0.25%": {
+          "alert_rate": 0.0199,
+          "precision": 0.4666,
+          "recall": 0.2677,
+          "dollar_recall": 0.404,
+          "hidden_recall": 0.0068
+        },
+        "anomaly share 0.50%": {
+          "alert_rate": 0.0187,
+          "precision": 0.4641,
+          "recall": 0.2493,
+          "dollar_recall": 0.3713,
+          "hidden_recall": 0.0167
+        },
+        "anomaly only (daily top 2%)": {
+          "alert_rate": 0.02,
+          "precision": 0.1162,
+          "recall": 0.0669,
+          "dollar_recall": 0.0438,
+          "hidden_recall": 0.0939
+        }
+      },
+      "H": {
+        "hidden_fraud_in_test": 170,
+        "anomaly share 0.00%": {
+          "alert_rate": 0.0204,
+          "precision": 0.7792,
+          "recall": 0.4581,
+          "dollar_recall": 0.3598,
+          "hidden_recall": 0.0765
+        },
+        "anomaly share 0.25%": {
+          "alert_rate": 0.02,
+          "precision": 0.7284,
+          "recall": 0.4189,
+          "dollar_recall": 0.3162,
+          "hidden_recall": 0.0765
+        },
+        "anomaly share 0.50%": {
+          "alert_rate": 0.02,
+          "precision": 0.6535,
+          "recall": 0.3763,
+          "dollar_recall": 0.2832,
+          "hidden_recall": 0.0824
+        },
+        "anomaly only (daily top 2%)": {
+          "alert_rate": 0.02,
+          "precision": 0.1162,
+          "recall": 0.0669,
+          "dollar_recall": 0.0438,
+          "hidden_recall": 0.0647
+        }
+      },
+      "R": {
+        "hidden_fraud_in_test": 221,
+        "anomaly share 0.00%": {
+          "alert_rate": 0.0206,
+          "precision": 0.7547,
+          "recall": 0.4482,
+          "dollar_recall": 0.3165,
+          "hidden_recall": 0.3032
+        },
+        "anomaly share 0.25%": {
+          "alert_rate": 0.0205,
+          "precision": 0.7051,
+          "recall": 0.4167,
+          "dollar_recall": 0.2844,
+          "hidden_recall": 0.276
+        },
+        "anomaly share 0.50%": {
+          "alert_rate": 0.0205,
+          "precision": 0.6399,
+          "recall": 0.3766,
+          "dollar_recall": 0.2564,
+          "hidden_recall": 0.2624
+        },
+        "anomaly only (daily top 2%)": {
+          "alert_rate": 0.02,
+          "precision": 0.1162,
+          "recall": 0.0669,
+          "dollar_recall": 0.0438,
+          "hidden_recall": 0.1403
+        }
+      },
+      "S": {
+        "hidden_fraud_in_test": 165,
+        "anomaly share 0.00%": {
+          "alert_rate": 0.0212,
+          "precision": 0.7571,
+          "recall": 0.4619,
+          "dollar_recall": 0.3728,
+          "hidden_recall": 0.2182
+        },
+        "anomaly share 0.25%": {
+          "alert_rate": 0.0208,
+          "precision": 0.7175,
+          "recall": 0.4301,
+          "dollar_recall": 0.3372,
+          "hidden_recall": 0.2303
+        },
+        "anomaly share 0.50%": {
+          "alert_rate": 0.0208,
+          "precision": 0.6526,
+          "recall": 0.39,
+          "dollar_recall": 0.3028,
+          "hidden_recall": 0.2424
+        },
+        "anomaly only (daily top 2%)": {
+          "alert_rate": 0.02,
+          "precision": 0.1162,
+          "recall": 0.0669,
+          "dollar_recall": 0.0438,
+          "hidden_recall": 0.2848
+        }
+      }
+    }
+  }
+}

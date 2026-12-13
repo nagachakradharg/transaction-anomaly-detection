@@ -1,0 +1,384 @@
+{
+  "split": {
+    "train": {
+      "rows": 414542,
+      "fraud_rate": 0.0352,
+      "days": [
+        1,
+        120
+      ]
+    },
+    "valid": {
+      "rows": 83571,
+      "fraud_rate": 0.0341,
+      "days": [
+        121,
+        150
+      ]
+    },
+    "test": {
+      "rows": 92427,
+      "fraud_rate": 0.0348,
+      "days": [
+        151,
+        182
+      ]
+    }
+  },
+  "budget": 0.02,
+  "unsupervised": {
+    "Autoencoder": {
+      "pr_auc": 0.045,
+      "roc_auc": 0.6059,
+      "f1_precision": 0.0461,
+      "f1_recall": 0.5157,
+      "f1_alert_rate": 0.3888,
+      "f1": 0.0846,
+      "budget_precision": 0.0462,
+      "budget_recall": 0.0476,
+      "budget_alert_rate": 0.0358,
+      "budget_dollar_recall": 0.0402
+    },
+    "Isolation Forest": {
+      "pr_auc": 0.0972,
+      "roc_auc": 0.739,
+      "f1_precision": 0.141,
+      "f1_recall": 0.4192,
+      "f1_alert_rate": 0.1034,
+      "f1": 0.211,
+      "budget_precision": 0.1092,
+      "budget_recall": 0.1052,
+      "budget_alert_rate": 0.0335,
+      "budget_dollar_recall": 0.0508
+    },
+    "Autoencoder + Isolation Forest": {
+      "pr_auc": 0.0713,
+      "roc_auc": 0.7095,
+      "f1_precision": 0.0947,
+      "f1_recall": 0.2798,
+      "f1_alert_rate": 0.1027,
+      "f1": 0.1415,
+      "budget_precision": 0.0682,
+      "budget_recall": 0.0703,
+      "budget_alert_rate": 0.0359,
+      "budget_dollar_recall": 0.0463
+    }
+  },
+  "supervised": {
+    "Base features": {
+      "pr_auc": 0.5799,
+      "roc_auc": 0.9067,
+      "f1_precision": 0.6182,
+      "f1_recall": 0.5151,
+      "f1_alert_rate": 0.029,
+      "f1": 0.562,
+      "budget_precision": 0.7407,
+      "budget_recall": 0.432,
+      "budget_alert_rate": 0.0203,
+      "budget_dollar_recall": 0.3328,
+      "n_features": 448,
+      "trees": 2689,
+      "fit_seconds": 380
+    },
+    "+ Behavioral": {
+      "pr_auc": 0.5791,
+      "roc_auc": 0.9053,
+      "f1_precision": 0.6778,
+      "f1_recall": 0.4753,
+      "f1_alert_rate": 0.0244,
+      "f1": 0.5587,
+      "budget_precision": 0.7435,
+      "budget_recall": 0.4385,
+      "budget_alert_rate": 0.0205,
+      "budget_dollar_recall": 0.3492,
+      "n_features": 462,
+      "trees": 2777,
+      "fit_seconds": 402
+    },
+    "+ Behavioral + Graph": {
+      "pr_auc": 0.5871,
+      "roc_auc": 0.9111,
+      "f1_precision": 0.6432,
+      "f1_recall": 0.5123,
+      "f1_alert_rate": 0.0277,
+      "f1": 0.5703,
+      "budget_precision": 0.7444,
+      "budget_recall": 0.4469,
+      "budget_alert_rate": 0.0209,
+      "budget_dollar_recall": 0.3729,
+      "n_features": 467,
+      "trees": 2952,
+      "fit_seconds": 409
+    },
+    "+ Behavioral + Graph + Anomaly scores": {
+      "pr_auc": 0.5828,
+      "roc_auc": 0.9119,
+      "f1_precision": 0.5718,
+      "f1_recall": 0.5428,
+      "f1_alert_rate": 0.033,
+      "f1": 0.5569,
+      "budget_precision": 0.7229,
+      "budget_recall": 0.4457,
+      "budget_alert_rate": 0.0214,
+      "budget_dollar_recall": 0.3542,
+      "n_features": 469,
+      "trees": 2567,
+      "fit_seconds": 369
+    }
+  },
+  "reason_codes": {
+    "top_features_in_alert_reasons": {
+      "C13": 1010,
+      "C1": 958,
+      "V258": 612,
+      "C14": 548,
+      "D1_start": 387,
+      "C11": 242,
+      "V257": 216,
+      "card6": 156,
+      "DeviceInfo": 155,
+      "C8": 132,
+      "card1": 111,
+      "C7": 110
+    },
+    "examples": [
+      {
+        "amount": 200.0,
+        "product": "R",
+        "fraud": 0,
+        "reasons": [
+          [
+            "C13",
+            2.191
+          ],
+          [
+            "C14",
+            1.479
+          ],
+          [
+            "D1_start",
+            1.292
+          ]
+        ]
+      },
+      {
+        "amount": 350.0,
+        "product": "R",
+        "fraud": 1,
+        "reasons": [
+          [
+            "V156",
+            1.848
+          ],
+          [
+            "C13",
+            1.739
+          ],
+          [
+            "V149",
+            1.447
+          ]
+        ]
+      },
+      {
+        "amount": 32.0,
+        "product": "W",
+        "fraud": 1,
+        "reasons": [
+          [
+            "card1",
+            1.202
+          ],
+          [
+            "card1_uids_30d",
+            1.177
+          ],
+          [
+            "C6",
+            1.155
+          ]
+        ]
+      },
+      {
+        "amount": 117.0,
+        "product": "W",
+        "fraud": 0,
+        "reasons": [
+          [
+            "D15_start",
+            0.782
+          ],
+          [
+            "if_score",
+            0.78
+          ],
+          [
+            "D1_start",
+            0.742
+          ]
+        ]
+      },
+      {
+        "amount": 225.0,
+        "product": "R",
+        "fraud": 0,
+        "reasons": [
+          [
+            "C1",
+            1.529
+          ],
+          [
+            "D1_start",
+            1.217
+          ],
+          [
+            "C10",
+            1.007
+          ]
+        ]
+      }
+    ]
+  },
+  "top_gain_features": {
+    "V258": 0.0563,
+    "D1_start": 0.0302,
+    "C13": 0.028,
+    "V257": 0.0275,
+    "card1": 0.0261,
+    "card2": 0.0232,
+    "card1_uids_30d": 0.0228,
+    "C1": 0.0217,
+    "addr1": 0.0215,
+    "DeviceInfo": 0.0213,
+    "D15_start": 0.0185,
+    "D4_start": 0.0183,
+    "C14": 0.0182,
+    "D2_start": 0.0175,
+    "D10_start": 0.0155
+  },
+  "novel_fraud": {
+    "C": {
+      "hidden_fraud_in_test": 1320,
+      "LightGBM (no anomaly scores)": {
+        "hidden_recall": 0.0,
+        "seen_recall": 0.4353
+      },
+      "LightGBM + anomaly scores": {
+        "hidden_recall": 0.0,
+        "seen_recall": 0.43
+      },
+      "Autoencoder": {
+        "hidden_recall": 0.0341,
+        "seen_recall": 0.0608
+      },
+      "Autoencoder + Isolation Forest": {
+        "hidden_recall": 0.1038,
+        "seen_recall": 0.0581
+      }
+    },
+    "H": {
+      "hidden_fraud_in_test": 170,
+      "LightGBM (no anomaly scores)": {
+        "hidden_recall": 0.1471,
+        "seen_recall": 0.4604
+      },
+      "LightGBM + anomaly scores": {
+        "hidden_recall": 0.1235,
+        "seen_recall": 0.4617
+      },
+      "Autoencoder": {
+        "hidden_recall": 0.1412,
+        "seen_recall": 0.0434
+      },
+      "Autoencoder + Isolation Forest": {
+        "hidden_recall": 0.1412,
+        "seen_recall": 0.0674
+      }
+    },
+    "R": {
+      "hidden_fraud_in_test": 221,
+      "LightGBM (no anomaly scores)": {
+        "hidden_recall": 0.2941,
+        "seen_recall": 0.4562
+      },
+      "LightGBM + anomaly scores": {
+        "hidden_recall": 0.3303,
+        "seen_recall": 0.4445
+      },
+      "Autoencoder": {
+        "hidden_recall": 0.0724,
+        "seen_recall": 0.0458
+      },
+      "Autoencoder + Isolation Forest": {
+        "hidden_recall": 0.1222,
+        "seen_recall": 0.0672
+      }
+    },
+    "S": {
+      "hidden_fraud_in_test": 165,
+      "LightGBM (no anomaly scores)": {
+        "hidden_recall": 0.2182,
+        "seen_recall": 0.457
+      },
+      "LightGBM + anomaly scores": {
+        "hidden_recall": 0.2182,
+        "seen_recall": 0.4593
+      },
+      "Autoencoder": {
+        "hidden_recall": 0.2242,
+        "seen_recall": 0.0381
+      },
+      "Autoencoder + Isolation Forest": {
+        "hidden_recall": 0.303,
+        "seen_recall": 0.0591
+      }
+    }
+  },
+  "interpretable": {
+    "Named raw fields": {
+      "pr_auc": 0.2563,
+      "roc_auc": 0.8011,
+      "f1_precision": 0.3267,
+      "f1_recall": 0.2642,
+      "f1_alert_rate": 0.0281,
+      "f1": 0.2922,
+      "budget_precision": 0.424,
+      "budget_recall": 0.2023,
+      "budget_alert_rate": 0.0166,
+      "budget_dollar_recall": 0.2124,
+      "n_features": 19,
+      "trees": 1002,
+      "fit_seconds": 92
+    },
+    "Named raw + Behavioral": {
+      "pr_auc": 0.256,
+      "roc_auc": 0.8384,
+      "f1_precision": 0.3136,
+      "f1_recall": 0.2845,
+      "f1_alert_rate": 0.0315,
+      "f1": 0.2983,
+      "budget_precision": 0.3869,
+      "budget_recall": 0.2017,
+      "budget_alert_rate": 0.0181,
+      "budget_dollar_recall": 0.2271,
+      "n_features": 33,
+      "trees": 629,
+      "fit_seconds": 74
+    },
+    "Named raw + Behavioral + Graph": {
+      "pr_auc": 0.26,
+      "roc_auc": 0.8304,
+      "f1_precision": 0.313,
+      "f1_recall": 0.2988,
+      "f1_alert_rate": 0.0332,
+      "f1": 0.3057,
+      "budget_precision": 0.3967,
+      "budget_recall": 0.211,
+      "budget_alert_rate": 0.0185,
+      "budget_dollar_recall": 0.2418,
+      "n_features": 38,
+      "trees": 1032,
+      "fit_seconds": 101
+    }
+  }
+}

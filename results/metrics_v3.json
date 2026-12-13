@@ -1,0 +1,326 @@
+{
+  "train_end_day": 135,
+  "budget": 0.02,
+  "n_keep": 150,
+  "models": {
+    "lgb_full": {
+      "pr_auc": 0.6185,
+      "roc_auc": 0.923,
+      "f1_precision": 0.6881,
+      "f1_recall": 0.5341,
+      "f1_alert_rate": 0.027,
+      "f1": 0.6014,
+      "budget_precision": 0.7793,
+      "budget_recall": 0.4737,
+      "budget_alert_rate": 0.0211,
+      "budget_dollar_recall": 0.3747,
+      "n_features": 467,
+      "trees": 2153,
+      "fit_seconds": 320,
+      "predict_us_per_txn": 109.5,
+      "gain_share_of_top_150": 0.9211,
+      "engineered_in_top_150": [
+        "card1_uids_30d",
+        "uid_amt_mean_prior",
+        "uid_amt_sum_1h",
+        "uid_amt_sum_7d",
+        "uid_amt_sum_24h",
+        "uid_amt_ratio",
+        "uid_secs_since_prev",
+        "fp_uids_30d",
+        "fp_cards_30d",
+        "uid_amt_z",
+        "uid_emails_30d",
+        "uid_n_prior",
+        "uid_count_7d",
+        "uid_fps_30d",
+        "uid_count_24h"
+      ]
+    },
+    "lgb_pruned": {
+      "pr_auc": 0.6139,
+      "roc_auc": 0.9202,
+      "f1_precision": 0.7038,
+      "f1_recall": 0.517,
+      "f1_alert_rate": 0.0255,
+      "f1": 0.5961,
+      "budget_precision": 0.7797,
+      "budget_recall": 0.4715,
+      "budget_alert_rate": 0.021,
+      "budget_dollar_recall": 0.375,
+      "n_features": 150,
+      "trees": 2999,
+      "fit_seconds": 2693,
+      "predict_us_per_txn": 161.7
+    },
+    "catboost": {
+      "pr_auc": 0.6046,
+      "roc_auc": 0.9169,
+      "f1_precision": 0.7156,
+      "f1_recall": 0.4886,
+      "f1_alert_rate": 0.0237,
+      "f1": 0.5807,
+      "budget_precision": 0.7481,
+      "budget_recall": 0.4715,
+      "budget_alert_rate": 0.0219,
+      "budget_dollar_recall": 0.3638,
+      "n_features": 154,
+      "n_categorical": 17,
+      "trees": 1893,
+      "fit_seconds": 63726,
+      "predict_us_per_txn": 5.7
+    }
+  },
+  "blends": {
+    "lgb_full + catboost, equal weights": {
+      "pr_auc": 0.6436,
+      "roc_auc": 0.9308,
+      "f1_precision": 0.7284,
+      "f1_recall": 0.5444,
+      "f1_alert_rate": 0.026,
+      "f1": 0.6231,
+      "budget_precision": 0.8016,
+      "budget_recall": 0.4855,
+      "budget_alert_rate": 0.0211,
+      "budget_dollar_recall": 0.3714,
+      "lgb_weight": 0.5
+    },
+    "lgb_full + catboost, weight from validation": {
+      "pr_auc": 0.6436,
+      "roc_auc": 0.9308,
+      "f1_precision": 0.7284,
+      "f1_recall": 0.5444,
+      "f1_alert_rate": 0.026,
+      "f1": 0.6231,
+      "budget_precision": 0.8016,
+      "budget_recall": 0.4855,
+      "budget_alert_rate": 0.0211,
+      "budget_dollar_recall": 0.3714,
+      "lgb_weight": 0.5
+    },
+    "lgb_pruned + catboost, equal weights": {
+      "pr_auc": 0.6405,
+      "roc_auc": 0.93,
+      "f1_precision": 0.7202,
+      "f1_recall": 0.5487,
+      "f1_alert_rate": 0.0265,
+      "f1": 0.6229,
+      "budget_precision": 0.803,
+      "budget_recall": 0.4796,
+      "budget_alert_rate": 0.0208,
+      "budget_dollar_recall": 0.3781,
+      "lgb_weight": 0.5
+    },
+    "lgb_pruned + catboost, weight from validation": {
+      "pr_auc": 0.6405,
+      "roc_auc": 0.93,
+      "f1_precision": 0.7202,
+      "f1_recall": 0.5487,
+      "f1_alert_rate": 0.0265,
+      "f1": 0.6229,
+      "budget_precision": 0.803,
+      "budget_recall": 0.4796,
+      "budget_alert_rate": 0.0208,
+      "budget_dollar_recall": 0.3781,
+      "lgb_weight": 0.5
+    }
+  },
+  "speed_benchmark": {
+    "lgb_full": {
+      "fit_seconds_300_trees": 48.7,
+      "predict_us_per_txn_300_trees": 9.2
+    },
+    "lgb_pruned": {
+      "fit_seconds_300_trees": 41.2,
+      "predict_us_per_txn_300_trees": 7.3
+    }
+  },
+  "best_blend": "lgb_full + catboost, equal weights",
+  "tiers": {
+    "lgb_full": {
+      "assumptions": {
+        "review_cost": 10.0,
+        "false_decline_cost": 25.0,
+        "block_precision_target": 0.9,
+        "reviewers_catch_all_reviewed_fraud": true
+      },
+      "tiers": {
+        "block": {
+          "share": 0.0131,
+          "precision": 0.8898,
+          "fraud_dollars": 118552.0
+        },
+        "review": {
+          "share": 0.0617,
+          "precision": 0.1719,
+          "fraud_dollars": 267724.0
+        },
+        "approve": {
+          "share": 0.9253,
+          "fraud_dollars": 101186.0
+        }
+      },
+      "cost": {
+        "no_model": {
+          "fraud_dollars_lost": 487462.0,
+          "reviews": 0,
+          "false_declines": 0,
+          "total_cost": 487462.0
+        },
+        "review_top_2pct": {
+          "fraud_dollars_lost": 304792.0,
+          "reviews": 1953,
+          "false_declines": 0,
+          "total_cost": 324322.0
+        },
+        "cost_based_tiers": {
+          "fraud_dollars_lost": 101186.0,
+          "reviews": 5701,
+          "false_declines": 133,
+          "total_cost": 161521.0
+        }
+      }
+    },
+    "lgb_full + catboost, equal weights": {
+      "assumptions": {
+        "review_cost": 10.0,
+        "false_decline_cost": 25.0,
+        "block_precision_target": 0.9,
+        "reviewers_catch_all_reviewed_fraud": true
+      },
+      "tiers": {
+        "block": {
+          "share": 0.0156,
+          "precision": 0.885,
+          "fraud_dollars": 142765.0
+        },
+        "review": {
+          "share": 0.0625,
+          "precision": 0.1536,
+          "fraud_dollars": 256123.0
+        },
+        "approve": {
+          "share": 0.9219,
+          "fraud_dollars": 88575.0
+        }
+      },
+      "cost": {
+        "no_model": {
+          "fraud_dollars_lost": 487462.0,
+          "reviews": 0,
+          "false_declines": 0,
+          "total_cost": 487462.0
+        },
+        "review_top_2pct": {
+          "fraud_dollars_lost": 306397.0,
+          "reviews": 1946,
+          "false_declines": 0,
+          "total_cost": 325857.0
+        },
+        "cost_based_tiers": {
+          "fraud_dollars_lost": 88575.0,
+          "reviews": 5774,
+          "false_declines": 166,
+          "total_cost": 150465.0
+        }
+      }
+    }
+  },
+  "ecod": {
+    "n_features": 41,
+    "fit_seconds": 4,
+    "score_us_per_txn": 76789.2
+  },
+  "anomaly": {
+    "Autoencoder": {
+      "pr_auc": 0.0466,
+      "roc_auc": 0.6226,
+      "daily_top_2pct": {
+        "alert_rate": 0.02,
+        "precision": 0.0556,
+        "recall": 0.0321,
+        "dollar_recall": 0.0289
+      },
+      "hidden_recall_C": 0.0227,
+      "hidden_recall_H": 0.0647,
+      "hidden_recall_R": 0.0543,
+      "hidden_recall_S": 0.1273
+    },
+    "Isolation Forest": {
+      "pr_auc": 0.0983,
+      "roc_auc": 0.7418,
+      "daily_top_2pct": {
+        "alert_rate": 0.02,
+        "precision": 0.1745,
+        "recall": 0.1005,
+        "dollar_recall": 0.0493
+      },
+      "hidden_recall_C": 0.1492,
+      "hidden_recall_H": 0.0765,
+      "hidden_recall_R": 0.1403,
+      "hidden_recall_S": 0.497
+    },
+    "Autoencoder + IF (v2)": {
+      "pr_auc": 0.0762,
+      "roc_auc": 0.716,
+      "daily_top_2pct": {
+        "alert_rate": 0.02,
+        "precision": 0.1162,
+        "recall": 0.0669,
+        "dollar_recall": 0.0438
+      },
+      "hidden_recall_C": 0.0939,
+      "hidden_recall_H": 0.0647,
+      "hidden_recall_R": 0.1403,
+      "hidden_recall_S": 0.2848
+    },
+    "ECOD": {
+      "pr_auc": 0.0663,
+      "roc_auc": 0.6699,
+      "daily_top_2pct": {
+        "alert_rate": 0.02,
+        "precision": 0.1669,
+        "recall": 0.0962,
+        "dollar_recall": 0.0389
+      },
+      "hidden_recall_C": 0.2174,
+      "hidden_recall_H": 0.0,
+      "hidden_recall_R": 0.0905,
+      "hidden_recall_S": 0.0
+    },
+    "IF + ECOD": {
+      "pr_auc": 0.0889,
+      "roc_auc": 0.7232,
+      "daily_top_2pct": {
+        "alert_rate": 0.02,
+        "precision": 0.2004,
+        "recall": 0.1155,
+        "dollar_recall": 0.0486
+      },
+      "hidden_recall_C": 0.2439,
+      "hidden_recall_H": 0.0176,
+      "hidden_recall_R": 0.1222,
+      "hidden_recall_S": 0.1152
+    }
+  },
+  "split_stream": {
+    "blend only": {
+      "alert_rate": 0.0211,
+      "precision": 0.8016,
+      "recall": 0.4855,
+      "dollar_recall": 0.3714
+    },
+    "blend + Autoencoder + IF (v2) at 0.25%": {
+      "alert_rate": 0.0204,
+      "precision": 0.7423,
+      "recall": 0.4367,
+      "dollar_recall": 0.3344
+    },
+    "blend + IF + ECOD at 0.25%": {
+      "alert_rate": 0.0204,
+      "precision": 0.7434,
+      "recall": 0.4373,
+      "dollar_recall": 0.3367
+    }
+  }
+}
